@@ -1,5 +1,7 @@
 # Polar symmetric Venn diagrams with 11 and 13 curves
 
+Archived on Zenodo: [doi.org/10.5281/zenodo.25701651](https://doi.org/10.5281/zenodo.25701651)
+
 This repository contains Venn diagrams that are **simple, monotone, rotationally symmetric and polar
 symmetric** at the same time: 43 different diagrams with 11 curves and one with 13 curves, with the
 programs that found and checked them.
@@ -103,4 +105,9 @@ crosscut test and publishing the data. He has not checked the diagrams in `data/
 
 ## Licence
 
-MIT, for the programs, data and figures. See `LICENSE`. To cite this repository, see `CITATION.cff`.
+MIT, for the programs, data and figures. See `LICENSE`.
+
+## How to cite
+
+Shimpei Tsubota, *Polar symmetric Venn diagrams with 11 and 13 curves*, version 1.0.0, Zenodo, 2026.
+<https://doi.org/10.5281/zenodo.25701651>

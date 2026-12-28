@@ -6,6 +6,9 @@ authors:
   - family-names: Tsubota
     given-names: Shimpei
 version: 1.0.0
+date-released: 2026-12-28
+doi: 10.5281/zenodo.25701651
+repository-code: https://github.com/ts-shimp/polar-venn
 license: MIT
 keywords:
   - Venn diagram
