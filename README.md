@@ -89,7 +89,7 @@ annealing) until no region is missing and none appears twice.
 
 ## How this was made
 
-Shimpei Tsubota, a mechanical engineer who enjoys these diagrams, asked the questions and directed the
+Shimpei Tsubota, an engineer who enjoys these diagrams, asked the questions and directed the
 work. Claude (Anthropic) wrote and ran the search, the checkers and the drawings, and did much of the
 literature review, in December 2026. The checks are computer programs; there is no formal proof (for
 example in Lean).
