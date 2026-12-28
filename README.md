@@ -34,8 +34,10 @@ A Venn diagram with n curves has exactly one region for each of the 2^n combinat
   cannot be both polar symmetric and crosscut symmetric. None of the diagrams here is crosscut
   symmetric, as the theorem requires.
 
-We have not found an earlier example with 11 or more curves, but we may have missed one. If you know
-of one, please open an issue.
+We have not found an earlier example with 11 or more curves, but we may have missed one. In December
+2026, Khalegh Mamakani, who discovered simple symmetric 11- and 13-Venn diagrams, knew of no earlier
+record of polar symmetric ones (personal communication). If you know of an earlier example, please
+open an issue.
 
 ## Data
 
