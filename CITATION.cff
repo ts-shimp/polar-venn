@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use these data or programs, please cite this repository."
+title: "Polar symmetric Venn diagrams with 11 and 13 curves"
+type: dataset
+authors:
+  - family-names: Tsubota
+    given-names: Shimpei
+version: 1.0.0
+license: MIT
+keywords:
+  - Venn diagram
+  - polar symmetry
+  - rotational symmetry
+  - combinatorics
