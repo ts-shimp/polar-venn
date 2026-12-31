@@ -1,14 +1,35 @@
-# Polar symmetric Venn diagrams with 11 and 13 curves
+# Polar symmetric Venn diagrams with 11, 13, 17 and 19 curves
 
 Archived on Zenodo: [doi.org/10.5281/zenodo.25701651](https://doi.org/10.5281/zenodo.25701651)
+(version 1.0.0, with 11 and 13 curves only)
 
 This repository contains Venn diagrams that are **simple, monotone, rotationally symmetric and polar
-symmetric** at the same time: 43 different diagrams with 11 curves and one with 13 curves, with the
-programs that found and checked them.
+symmetric** at the same time, with the programs that found and checked them:
+
+| Curves | Diagrams | Also checked independently |
+|---|---|---|
+| 11 | 43 | yes |
+| 11 | 1,515 more from a longer search | no |
+| 13 | 1 | yes |
+| 17 | 4 | yes |
+| 19 | 1 | yes |
+
+Every diagram passes the checkers in this repository. The independent check was made by Chris Dzoba
+(see [Acknowledgements](#acknowledgements)).
 
 <img src="figures/polar-venn11.png" width="600" alt="A polar symmetric Venn diagram with 11 curves, one of them drawn in bold">
 
 *The first diagram in `data/polar11.txt`. All 11 curves are rotated copies of the bold one.*
+
+<img src="figures/polar-venn19.png" width="600" alt="A polar symmetric Venn diagram with 19 curves, coloured by the number of curves around each region">
+
+*The diagram with 19 curves. It has 524,288 regions, too many to draw the curves, so the colour shows
+how many curves each region is inside, from 1 (outside, purple) to 19 (centre, red).*
+
+<img src="figures/polar-venn19-strip.png" width="800" alt="A small part of the 19-curve diagram, unrolled, with all curves drawn">
+
+*One hundredth of one sector of the same diagram, unrolled, with the outside at the top. All the curves
+are drawn, one of them in bold. `figures/` has the same two pictures for 17 curves.*
 
 ## What the words mean
 
@@ -39,13 +60,19 @@ We have not found an earlier example with 11 or more curves, but we may have mis
 record of polar symmetric ones (personal communication). If you know of an earlier example, please
 open an issue.
 
+For 17 and 19 curves, we checked the 22 diagrams published in
+[dzoba/venn17](https://github.com/dzoba/venn17) (nine with 17 curves and 13 with 19, commit `d0a2294`).
+None of them is polar symmetric.
+
 ## Data
 
 | File | Contents |
 |---|---|
 | `data/polar11.txt` | 43 diagrams with 11 curves, one per line, 186 integers each |
 | `data/polar13.txt` | 1 diagram with 13 curves, 630 integers |
-| `data/sector-json/` | the same 44 diagrams, in the sector format of [dzoba/venn17](https://github.com/dzoba/venn17) |
+| `data/polar17.txt` | 4 diagrams with 17 curves, 7,710 integers each |
+| `data/polar19.txt` | 1 diagram with 19 curves, 27,594 integers |
+| `data/sector-json/` | the same 49 diagrams, in the sector format of [dzoba/venn17](https://github.com/dzoba/venn17) |
 | `data/polar11-more.txt` | 1,515 further diagrams with 11 curves from a later, longer search |
 | `data/control7.txt` | the 23 simple monotone symmetric diagrams with 7 curves, used to test the checkers |
 
@@ -55,7 +82,8 @@ times gives the whole diagram.
 
 **These are examples, not a complete list.** The 1,515 further diagrams took 28 minutes of computing
 (four runs of 7 minutes). They are all different from each other and from the first 43, and only one
-diagram was found twice, so there are probably very many more.
+diagram was found twice, so there are probably very many more. With 17 and 19 curves too, a short
+repeat of the last step of the search finished other diagrams, which are not included here.
 
 ## Check the data
 
@@ -63,7 +91,7 @@ Python 3 is enough; no packages are needed.
 
     python3 check/run_all.py
 
-This takes a few seconds. It checks the 44 diagrams and also tests the checkers themselves: they must
+This takes about a minute. It checks the 49 diagrams and also tests the checkers themselves: they must
 find exactly 6 polar symmetric and 2 crosscut symmetric diagrams among the 23 with 7 curves, and must
 reject damaged data. The parts can be run separately:
 
@@ -71,7 +99,8 @@ reject damaged data. The parts can be run separately:
     python3 check/distinct.py 11 data/polar11.txt    # number of different diagrams
     python3 check/crosscut.py 11 data/polar11.txt    # crosscut symmetry
 
-The same commands work for `data/polar11-more.txt`; `verify.py` then takes about a minute.
+The same commands work for the other files. `verify.py` takes about a minute for
+`data/polar11-more.txt` and half a minute each for 17 and 19 curves.
 "Different" means not the same under rotation, mirror image, exchange of the poles or relabelling the
 curves.
 
@@ -91,6 +120,18 @@ Both symmetries are built in: a sector is a half sector followed by its image un
 only half a sector has to be found. The program changes the half sector in small steps (simulated
 annealing) until no region is missing and none appears twice.
 
+This program is too slow for 17 and 19 curves. The faster programs that found those diagrams, and the
+steps that worked, are in [`search/large/`](search/large/README.md).
+
+## Draw a diagram
+
+    pip install numpy pillow
+    python3 figures/draw.py 19 data/polar19.txt whole.png
+    python3 figures/draw.py 19 data/polar19.txt part.png 1 1600 strip 0.40 0.41
+
+The pictures with 17 and 19 curves were made this way. Those with 11 and 13 curves came from an earlier
+program.
+
 ## How this was made
 
 Shimpei Tsubota, an engineer who enjoys these diagrams, asked the questions and directed the
@@ -100,10 +141,11 @@ example in Lean).
 
 ## Acknowledgements
 
-Thanks to Chris Dzoba, who checked the 44 diagrams in `data/polar11.txt` and `data/polar13.txt` with
-his own programs, separately from the ones here, and confirmed the four properties, that the 43
-diagrams with 11 curves are all different, and that none is crosscut symmetric. He also suggested the
-crosscut test and publishing the data. He has not checked the diagrams in `data/polar11-more.txt`.
+Thanks to Chris Dzoba, who checked 49 diagrams, those in `data/polar11.txt`, `data/polar13.txt`,
+`data/polar17.txt` and `data/polar19.txt`, with three programs separate from the ones here. All of them
+have the four properties, the 43 diagrams with 11 curves are all different, so are the four with 17
+curves, and none of the 49 is crosscut symmetric. The 1,515 diagrams in `data/polar11-more.txt` were not
+part of this check. Chris Dzoba also suggested the crosscut test and publishing the data.
 
 ## Licence
 
@@ -111,5 +153,5 @@ MIT, for the programs, data and figures. See `LICENSE`.
 
 ## How to cite
 
-Shimpei Tsubota, *Polar symmetric Venn diagrams with 11 and 13 curves*, version 1.0.0, Zenodo, 2026.
-<https://doi.org/10.5281/zenodo.25701651>
+Shimpei Tsubota, *Polar symmetric Venn diagrams with 11, 13, 17 and 19 curves*, version 1.1.0, Zenodo,
+2026. DOI: (to be added after the release)

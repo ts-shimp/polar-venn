@@ -1,13 +1,11 @@
 cff-version: 1.2.0
 message: "If you use these data or programs, please cite this repository."
-title: "Polar symmetric Venn diagrams with 11 and 13 curves"
+title: "Polar symmetric Venn diagrams with 11, 13, 17 and 19 curves"
 type: dataset
 authors:
   - family-names: Tsubota
     given-names: Shimpei
-version: 1.0.0
-date-released: 2026-12-28
-doi: 10.5281/zenodo.25701651
+version: 1.1.0
 repository-code: https://github.com/ts-shimp/polar-venn
 license: MIT
 keywords:
